@@ -2,7 +2,7 @@
 # after checking it against hashes pinned here, and fetches those sources, so that a workflow can
 # prove and build Rattle programs with upstream's own Bazel rules.
 name: Setup Rattle (unofficial)
-description: Install a verified build of Anthropic's Rattle compiler and its sources on an x86-64 Linux runner.
+description: Install Rattle's compiler, byte-identical to seven independent bootstraps, and its sources on an x86-64 Linux runner.
 author: Dhananjayan Sudhakar
 branding:
   icon: check-circle
@@ -49,8 +49,8 @@ runs:
           exit 1
         fi
         # Each supported commit: the full commit, the release, the archive's SHA-256 and the compiler's.
-        # The compiler's hash is the one that independent bootstraps of this commit reported in
-        # https://github.com/anthropics/rattle/issues/13.
+        # The compiler's hash is the one that at least seven independent bootstraps of this commit
+        # reported publicly (README.md lists them), several in https://github.com/anthropics/rattle/issues/13.
         case "$COMMIT" in
           3237c1496 | 3237c1496bb7566637d2bacf51c67d8c984d4e56)
             full=3237c1496bb7566637d2bacf51c67d8c984d4e56

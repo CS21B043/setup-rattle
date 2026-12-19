@@ -1,6 +1,6 @@
 # Setup Rattle (unofficial)
 
-A GitHub Action that installs [Rattle](https://github.com/anthropics/rattle)'s compiler on an x86-64 Linux runner, so a workflow can prove and build Rattle programs with upstream's own Bazel rules. Upstream publishes no binaries, and bootstrapping the compiler takes hours; this skips that step.
+A GitHub Action that installs [Rattle](https://github.com/anthropics/rattle)'s compiler on an x86-64 Linux runner, so a workflow can prove and build Rattle programs with upstream's own Bazel rules. Upstream publishes no binaries, and bootstrapping the compiler takes hours; this skips that step. The compiler it installs is byte-identical to the ones at least seven people bootstrapped independently.
 
 Personal project. Not affiliated with Anthropic. Rattle is a research preview.
 
@@ -41,7 +41,17 @@ It sets `RATTLE_WORKSPACE` (upstream's Bazel module) and `RATTLE_COMMIT`, and pu
 The compiler is part of what a Rattle proof trusts, and upstream recommends building it yourself. This action trusts a binary instead, so here is what backs it:
 
 - It was bootstrapped from the unchanged upstream sources by a [public workflow run](https://github.com/CS21B043/rattle-bench/actions/runs/50370021049), whose log you can read.
-- Its SHA-256, `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`, is the one that independent bootstraps of the same commit reported in [anthropics/rattle#13](https://github.com/anthropics/rattle/issues/13).
+- Its SHA-256, `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`, is the one that at least seven independent bootstraps of the same commit, on different machines, have reported publicly:
+
+  | Built by | Machine | Report |
+  |---|---|---|
+  | Decryptu | not stated | [rattle-prebuilt](https://github.com/Decryptu/rattle-prebuilt/releases/tag/build-3237c1496) |
+  | CS21B043 (this action's author) | GitHub-hosted runner, 4 vCPUs, 239 min | [workflow run](https://github.com/CS21B043/rattle-bench/actions/runs/50370021049) |
+  | fatihyildizhan | Google Cloud, 96 vCPUs, 81 min | [anthropics/rattle#13](https://github.com/anthropics/rattle/issues/13) |
+  | mikamika06 | AMD EPYC 7B13, 64 cores, 3 h 35 min | [anthropics/rattle#13](https://github.com/anthropics/rattle/issues/13), [rattleup](https://github.com/mikamika06/rattleup/releases/tag/rattle-3237c1496) |
+  | aarondcarr | Hetzner CPX62, 16 cores, 3 h | [rattle-automata](https://github.com/aarondcarr/rattle-automata#readme) |
+  | crutcher | 128 cores, 2 h 8 min | [jattle](https://github.com/crutcher/jattle/blob/main/docs/TOOLCHAIN.md) |
+  | mikolalysenko | GitHub Actions, 5 h 37 min | [workflow run](https://github.com/mikolalysenko/ratdis/actions/runs/50413072999) |
 - The action checks that hash itself, so a changed release asset fails the step rather than running.
 
 If that isn't enough for your use, bootstrap the compiler yourself with [rattle-bench's `scripts/build-rattle.sh`](https://github.com/CS21B043/rattle-bench/blob/main/scripts/build-rattle.sh) and compare its hash.
