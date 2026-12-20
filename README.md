@@ -2,6 +2,8 @@
 
 A GitHub Action that installs [Rattle](https://github.com/anthropics/rattle)'s compiler on an x86-64 Linux runner, so a workflow can prove and build Rattle programs with upstream's own Bazel rules. Upstream publishes no binaries, and bootstrapping the compiler takes hours; this skips that step. The compiler it installs is byte-identical to the ones at least eight people bootstrapped independently.
 
+**Used by:** at least five public projects build with setup-rattle ([see them](https://github.com/search?q=%22CS21B043%2Fsetup-rattle%40%22+-user%3ACS21B043&type=code)).
+
 Personal project. Not affiliated with Anthropic. Rattle is a research preview.
 
 It comes from [rattle-bench](https://github.com/CS21B043/rattle-bench), which benchmarks Rattle against C, Rust, Java and Python and builds the compiler that this action installs.
