@@ -24,7 +24,7 @@ Your repository needs a `MODULE.bazel` with `bazel_dep(name = "rattle")`, a `.ba
 
 1. Downloads the compiler for the requested upstream commit from [rattle-bench's release](https://github.com/CS21B043/rattle-bench/releases/tag/rattle-3237c1496), and stops unless the archive and the compiler match SHA-256 hashes written in [`action.yml`](action.yml).
 2. Fetches upstream's sources at the same commit, and puts the compiler where upstream's Bazel rules expect it (`rattle/build/rattle`).
-3. Adds swap, since proving the standard library can need more memory than a 16 GiB runner has.
+3. Adds swap, since proving the standard library can need more memory than a 16 GiB runner has. It keeps 12 GiB of the disk free for the build: if the full swap file doesn't fit, it adds a smaller one, or none, with a warning.
 4. Keeps Bazel's results between runs, so the standard library's proofs (about 10 minutes) are checked once rather than every run.
 
 It sets `RATTLE_WORKSPACE` (upstream's Bazel module) and `RATTLE_COMMIT`, and puts `rattle` on the `PATH`.
@@ -35,6 +35,12 @@ It sets `RATTLE_WORKSPACE` (upstream's Bazel module) and `RATTLE_COMMIT`, and pu
 | `sources` | `true` | Fetch upstream's sources too. |
 | `cache-proofs` | `true` | Keep Bazel's results between runs. |
 | `swap-gb` | `16` | Swap to add, in GiB. `0` adds none. |
+
+**Disk space.** A standard GitHub-hosted runner may not have room for the full 16 GiB swap file and the build. To free about 20 GiB first, add this step before the action:
+
+```yaml
+- run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+```
 
 ## What you are trusting
 
