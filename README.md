@@ -1,8 +1,10 @@
 # Setup Rattle (unofficial)
 
+[![Release downloads](https://img.shields.io/github/downloads/CS21B043/rattle-bench/rattle-3237c1496/total?label=release%20downloads)](https://github.com/CS21B043/rattle-bench/releases/tag/rattle-3237c1496)
+
 A GitHub Action that installs [Rattle](https://github.com/anthropics/rattle)'s compiler on an x86-64 Linux runner, so a workflow can prove and build Rattle programs with upstream's own Bazel rules. Upstream publishes no binaries, and bootstrapping the compiler takes hours; this skips that step. The compiler it installs is byte-identical to the ones at least eight people bootstrapped independently.
 
-**Used by:** at least five public projects build with setup-rattle ([see them](https://github.com/search?q=%22CS21B043%2Fsetup-rattle%40%22+-user%3ACS21B043&type=code)), and the compiler it installs has been downloaded over 1,000 times.
+**Used by:** at least seven public projects build with setup-rattle ([see them](https://github.com/search?q=%22CS21B043%2Fsetup-rattle%40%22+-user%3ACS21B043&type=code)).
 
 Personal project. Not affiliated with Anthropic. Rattle is a research preview.
 
