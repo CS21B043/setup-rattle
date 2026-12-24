@@ -1,6 +1,5 @@
 # Setup Rattle (unofficial)
 
-
 A GitHub Action that installs [Rattle](https://github.com/anthropics/rattle)'s compiler on an x86-64 Linux runner, so a workflow can prove and build Rattle programs with upstream's own Bazel rules. Upstream publishes no binaries, and bootstrapping the compiler takes hours; this skips that step. The compiler it installs is byte-identical to the ones at least eight people bootstrapped independently.
 
 **Used by:** at least seven public projects build with setup-rattle ([see them](https://github.com/search?q=%22CS21B043%2Fsetup-rattle%40%22+-user%3ACS21B043&type=code)).
